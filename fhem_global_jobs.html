@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FHEM Global – Open Positions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --card: #15181f;
+    --border: #1e2330;
+    --accent: #00d4aa;
+    --accent2: #4f8ef7;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --tag-bg: #1a2035;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #111827 60%, #0f1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+  .job-count-pill {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,170,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── UPLOAD ZONE ── */
+  .upload-section {
+    max-width: 560px;
+    margin: 0 auto 1rem;
+  }
+  .upload-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--card);
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.6rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .upload-label:hover {
+    border-color: var(--accent);
+    background: #151c25;
+    color: var(--accent);
+  }
+  .upload-label .icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .upload-label strong { color: var(--text); font-weight: 500; }
+  #fileInput { display: none; }
+  #uploadStatus {
+    text-align: center;
+    font-size: 0.82rem;
+    margin-top: 0.6rem;
+    min-height: 1.2rem;
+    color: var(--accent);
+  }
+
+  /* ── FILTERS ── */
+  .filters {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 1rem 0.65rem 2.6rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  select:focus { border-color: var(--accent); }
+  select option { background: #1a1f2e; }
+
+  /* ── GRID ── */
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:hover {
+    border-color: rgba(0,212,170,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,212,170,0.07);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .wtype-badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.28rem 0.65rem;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .wtype-onsite  { background: rgba(79,142,247,0.15); color: #4f8ef7; border: 1px solid rgba(79,142,247,0.3); }
+  .wtype-remote  { background: rgba(0,212,170,0.12); color: #00d4aa; border: 1px solid rgba(0,212,170,0.3); }
+  .wtype-field   { background: rgba(250,189,67,0.12); color: #fabd43; border: 1px solid rgba(250,189,67,0.3); }
+
+  .client-name {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.77rem;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .pay-row {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+  }
+  .apply-btn {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #00b891, #009e7d);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .apply-btn:hover { opacity: 0.88; transform: scale(0.99); }
+  .apply-btn.no-link { background: #1e2535; color: var(--muted); cursor: not-allowed; pointer-events: none; }
+
+  /* empty state */
+  .empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--muted);
+  }
+  .empty p { font-size: 1rem; margin-top: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">FHEM <span>Global</span></div>
+    <div class="job-count-pill" id="countPill">20 open roles</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Find Your <em>Next Role</em><br>With FHEM Global</h1>
+  <p>Contract &amp; contract-to-hire positions across the US. Updated regularly — upload the latest sheet to refresh.</p>
+
+  <div class="upload-section">
+    <label class="upload-label" for="fileInput">
+      <span class="icon">📂</span>
+      <span><strong>Upload new Excel sheet</strong> to update job listings</span>
+    </label>
+    <input type="file" id="fileInput" accept=".xlsx,.xls">
+    <div id="uploadStatus"></div>
+  </div>
+</section>
+
+<div class="filters">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search title, client, location…">
+  </div>
+  <select id="regionFilter"><option value="">All States</option></select>
+  <select id="typeFilter">
+    <option value="">All Work Types</option>
+    <option value="Onsite">Onsite</option>
+    <option value="Remote">Remote</option>
+    <option value="Field Work">Field Work</option>
+  </select>
+</div>
+
+<div class="grid" id="jobGrid"></div>
+
+<footer>© 2025 FHEM Global · All positions are contract or contract-to-hire</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ── SEED DATA (from your uploaded Excel) ──
+const SEED_JOBS = [
+  { title:"Warehouse Associate - Integrated Supply", client:"Sonepar Vallen USA", city:"Smyrna", region:"Tennessee", workType:"Onsite", duration:"12 months", pay:"USD $18.50/hr", link:"https://pspx.io/41oaL" },
+  { title:"Warehouse Inventory Control Clerk I", client:"Albertsons Companies", city:"San Leandro", region:"California", workType:"Onsite", duration:"3 months", pay:"USD $25.00/hr", link:"https://pspx.io/qbyJ3" },
+  { title:"Event Marketing Manager II", client:"DataBricks", city:"Tampa", region:"Florida", workType:"Remote", duration:"6 months", pay:"USD $53.19/hr", link:"https://pspx.io/6kv5l" },
+  { title:"Administrative Assistant I", client:"Albertsons Companies", city:"Commerce", region:"California", workType:"Onsite", duration:"2 months", pay:"USD $33.00/hr", link:"https://pspx.io/quhMe" },
+  { title:"RN Step Down", client:"Care New England Health System", city:"Warwick", region:"Rhode Island", workType:"Onsite", duration:"3 months", pay:"USD $68.79/hr", link:"https://pspx.io/apg9d" },
+  { title:"Manufacturing Maintenance Technician I", client:"Albertsons Companies", city:"Phoenix", region:"Arizona", workType:"Onsite", duration:"3 months", pay:"USD $32.00/hr", link:"https://pspx.io/0hi08" },
+  { title:"Manufacturing Maintenance Technician I", client:"Albertsons Companies", city:"San Leandro", region:"California", workType:"Onsite", duration:"2 months", pay:"USD $30.00/hr", link:"https://pspx.io/wvbIc" },
+  { title:"Retail Sales Education Specialist", client:"Avon", city:"Dallas", region:"Texas", workType:"Field Work", duration:"6 months", pay:"USD $25.00/hr", link:"https://pspx.io/ndiB9" },
+  { title:"Retail Sales Education Specialist", client:"Avon", city:"San Francisco / Bay Area", region:"California", workType:"Field Work", duration:"6 months", pay:"USD $25.00/hr", link:"https://pspx.io/vjuuD" },
+  { title:"CT Technologist", client:"Trinity Health", city:"Hartford", region:"Connecticut", workType:"Onsite", duration:"90 days", pay:"USD $70.10/hr", link:"https://pspx.io/uboQh" },
+  { title:"Retail Sales Education Specialist", client:"Avon", city:"Los Angeles", region:"California", workType:"Field Work", duration:"6 months", pay:"USD $25.00/hr", link:"https://pspx.io/r4jRS" },
+  { title:"Mobile Engineer 3", client:"Jones Lang LaSalle Inc.", city:"Sault Sainte Marie", region:"Michigan", workType:"Onsite", duration:"3 months", pay:"USD $36.00/hr", link:"https://pspx.io/b5bH5" },
+  { title:"Mobile Engineer 3", client:"Jones Lang LaSalle Inc.", city:"South Traverse City", region:"Michigan", workType:"Onsite", duration:"3 months", pay:"USD $36.00/hr", link:"https://pspx.io/rotbc" },
+  { title:"Warehouse Associate", client:"Sonepar Vallen USA", city:"Vandergrift", region:"Pennsylvania", workType:"Onsite", duration:"90 days", pay:"USD $18.00/hr", link:"https://pspx.io/cssms" },
+  { title:"RN Emergency Room", client:"Care New England Health System", city:"Providence", region:"Rhode Island", workType:"Onsite", duration:"90 days", pay:"USD $72.07/hr", link:"https://pspx.io/wcnVl" },
+  { title:"Radiology Technician", client:"Care New England Health System", city:"Warwick", region:"Rhode Island", workType:"Onsite", duration:"92 days", pay:"USD $75.34/hr", link:"https://pspx.io/b5tly" },
+  { title:"RN Medical / Surgical", client:"Care New England Health System", city:"Warwick", region:"Rhode Island", workType:"Onsite", duration:"3 months", pay:"USD $68.79/hr", link:"https://pspx.io/y3nB6" },
+  { title:"Mobile Engineer 2", client:"Jones Lang LaSalle Inc.", city:"West Chester", region:"Ohio", workType:"Onsite", duration:"3 months", pay:"USD $34.00/hr", link:"https://pspx.io/z5jbS" },
+  { title:"Radiation Therapist", client:"Trinity Health", city:"Nampa", region:"Idaho", workType:"Onsite", duration:"90 days", pay:"USD $59.62/hr", link:"https://pspx.io/sduxd" },
+  { title:"Respiratory Therapist", client:"Trinity Health", city:"Mason City", region:"Iowa", workType:"Onsite", duration:"90 days", pay:"USD $53.07/hr", link:"https://pspx.io/6ykuZ" }
+];
+
+let allJobs = [...SEED_JOBS];
+
+// ── PARSE EXCEL ──
+function parseExcel(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const wb = XLSX.read(e.target.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+      const jobs = [];
+      for (let i = 2; i < raw.length; i += 2) {
+        const r = raw[i];
+        const next = raw[i + 1] || [];
+        const title = String(r[2] || '').trim();
+        const client = String(next[1] || '').trim();
+        const city   = String(r[3] || '').trim();
+        const region = String(r[4] || '').trim();
+        const wtype  = String(r[5] || '').trim();
+        const dur    = String(r[6] || '').trim();
+        const pay    = String(r[7] || '').replace(/\u00a0/g, ' ').trim();
+        const link   = String(r[8] || '').trim();
+        if (title && title !== 'nan') jobs.push({ title, client, city, region, workType: wtype, duration: dur, pay, link });
+      }
+      if (jobs.length === 0) { document.getElementById('uploadStatus').textContent = '⚠️ No jobs found — check column layout.'; return; }
+      allJobs = jobs;
+      document.getElementById('uploadStatus').textContent = `✅ Loaded ${jobs.length} positions from "${file.name}"`;
+      populateRegionFilter();
+      renderJobs();
+    } catch(err) {
+      document.getElementById('uploadStatus').textContent = '❌ Could not read file. Please upload a valid .xlsx';
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+document.getElementById('fileInput').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) { document.getElementById('uploadStatus').textContent = '⏳ Reading…'; parseExcel(f); }
+});
+
+// ── FILTERS ──
+function populateRegionFilter() {
+  const regions = [...new Set(allJobs.map(j => j.region).filter(Boolean))].sort();
+  const sel = document.getElementById('regionFilter');
+  sel.innerHTML = '<option value="">All States</option>' + regions.map(r => `<option>${r}</option>`).join('');
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const reg = document.getElementById('regionFilter').value;
+  const typ = document.getElementById('typeFilter').value;
+  return allJobs.filter(j => {
+    const hay = [j.title, j.client, j.city, j.region].join(' ').toLowerCase();
+    return (!q || hay.includes(q)) && (!reg || j.region === reg) && (!typ || j.workType === typ);
+  });
+}
+
+['searchInput','regionFilter','typeFilter'].forEach(id =>
+  document.getElementById(id).addEventListener('input', renderJobs)
+);
+
+// ── RENDER ──
+function badgeClass(wt) {
+  if (!wt) return '';
+  const l = wt.toLowerCase();
+  if (l.includes('remote')) return 'wtype-remote';
+  if (l.includes('field'))  return 'wtype-field';
+  return 'wtype-onsite';
+}
+
+function renderJobs() {
+  const jobs = getFiltered();
+  const grid = document.getElementById('jobGrid');
+  document.getElementById('countPill').textContent = `${jobs.length} open role${jobs.length !== 1 ? 's' : ''}`;
+
+  if (jobs.length === 0) {
+    grid.innerHTML = `<div class="empty"><div style="font-size:2.5rem">🔍</div><p>No positions match your filters.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = jobs.map((j, i) => `
+    <div class="card" style="animation-delay:${i * 0.04}s">
+      <div class="card-top">
+        <div class="card-title">${j.title}</div>
+        <span class="wtype-badge ${badgeClass(j.workType)}">${j.workType || '—'}</span>
+      </div>
+      ${j.client ? `<div class="client-name">@ ${j.client}</div>` : ''}
+      <div class="card-meta">
+        ${j.city && j.region ? `<span class="tag">📍 ${j.city}, ${j.region}</span>` : ''}
+        ${j.duration ? `<span class="tag">⏱ ${j.duration}</span>` : ''}
+      </div>
+      <div class="pay-row">${j.pay || '—'}</div>
+      <a class="apply-btn ${j.link && j.link.startsWith('http') ? '' : 'no-link'}"
+         href="${j.link || '#'}" target="_blank" rel="noopener">
+        ${j.link && j.link.startsWith('http') ? 'Apply Now →' : 'Link unavailable'}
+      </a>
+    </div>
+  `).join('');
+}
+
+// ── INIT ──
+populateRegionFilter();
+renderJobs();
+</script>
+</body>
+</html>
